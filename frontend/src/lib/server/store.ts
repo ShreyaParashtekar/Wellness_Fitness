@@ -15,7 +15,9 @@ import type {
   WellnessGoal,
 } from "@/types/wellness";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "joivora-wellness-data")
+  : path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DATA_DIR, "wellness-store.json");
 
 function createInitialSeed(): WellnessDatabase {
