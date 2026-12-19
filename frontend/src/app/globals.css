@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #f8f5ed;
+  --primary-forest: #244d3d;
+  --secondary-sage: #a8bfa3;
+  --accent-gold: #d8b58a;
+  --text-charcoal: #202a25;
+  --surface-white: #ffffff;
+  --font-playfair: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-manrope: "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-cream: #f8f5ed;
+  --color-forest: #244d3d;
+  --color-sage: #a8bfa3;
+  --color-gold: #d8b58a;
+  --color-charcoal: #202a25;
+  --font-serif: var(--font-playfair), "Noto Sans Kannada", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Custom subtle editorial scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f0ece1;
+}
+::-webkit-scrollbar-thumb {
+  background: #a8bfa3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #244d3d;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

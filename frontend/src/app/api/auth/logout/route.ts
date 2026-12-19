@@ -1,0 +1,12 @@
+import { NextResponse } from "next/server";
+import { ADMIN_SESSION_COOKIE_NAME } from "@/lib/server/auth";
+
+export async function POST() {
+  const res = NextResponse.json({ success: true });
+  res.cookies.set(ADMIN_SESSION_COOKIE_NAME, "", {
+    httpOnly: true,
+    path: "/",
+    maxAge: 0,
+  });
+  return res;
+}
